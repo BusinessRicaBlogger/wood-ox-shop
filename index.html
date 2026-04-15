@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinoyShop - Home</title>
+    <!-- Favicon/Logo sa Tab -->
+    <link rel="icon" type="image/png" href="logo.png"> 
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="PinoyShop Logo" onclick="showPage('home')" class="header-logo">
+    <nav>
+        <a href="#" onclick="showPage('home')">HOME</a>
+        <a href="#" onclick="showPage('shop')">SHOP</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <div class="hero">
+        <h1>Maligayang Pagdating sa Wood Ox Shop!</h1>
+        <p>Ang pinakamurang bilihan ng mga Furniture.</p>
+        <button class="shop-btn" onclick="showPage('shop')">MAG-SHOPPING NA!</button>
+    </div>
+</div>
+<!-- HOME PAGE (Dagdag sa dulo ng hero div) -->
+<div id="order-history" style="margin-top: 20px; padding: 15px; background: #fff; border-radius: 8px; display: none;">
+    <h3>📜 Huling Order Mo:</h3>
+    <div id="last-order-details"></div>
+</div>
+
+<!-- PURCHASE HISTORY SECTION -->
+<div id="purchase-history-section" style="margin: 20px; padding: 15px; background: white; border-radius: 8px; display: none;">
+    <h3>📜 Kasaysayan ng Pagbili (Purchase History)</h3>
+    <div id="history-list">
+        <!-- Dito lilitaw ang listahan ng mga orders -->
+    </div>
+   <button onclick="clearHistory()" style="margin-top: 10px; background: #ff4444; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+    Burahin ang History
+</button>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shop" class="page">
+    <div class="container">
+        <!-- Wood Ox Furniture Section -->
+        <div class="product-card">
+            <img src="furniture.jpg" alt="Wood Ox Furniture">
+            <div class="product-info">
+                <h3>Wood Ox Furniture</h3>
+                <p>₱5,500.00</p>
+                <button onclick="addToCart('Wood Ox Furniture', 5500)">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Maaari kang magdagdag ng iba pang product-card dito -->
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>🛒 Checkout Details</h2>
+        
+        <!-- Order Summary Accordion -->
+        <details open>
+            <summary>📦 Order Summary</summary>
+            <div id="cart-items-list">
+                <!-- Dito lilitaw ang mga binili mula sa script.js -->
+            </div>
+            <hr>
+            <p style="text-align: right;"><strong>Total: ₱<span id="total-price">0</span></strong></p>
+        </details>
+
+        <!-- Shipping Information Accordion -->
+        <details>
+            <summary>📍 Shipping Information</summary>
+            <input type="text" id="user-name" placeholder="Pangalan (Full Name)" required>
+            <textarea id="user-address" placeholder="Address (House No., Street, Brgy, City)" required></textarea>
+            
+            <button type="button" onclick="getLocation()" class="loc-btn">
+                📍 I-detect ang Location ko (Auto-Fill)
+            </button>
+        </details>
+
+        <!-- Payment Method Accordion -->
+        <details>
+            <summary>💳 Payment Method</summary>
+            <select id="payment-method">
+                <option value="COD">Cash on Delivery (COD)</option>
+                <option value="GCash">GCash</option>
+            </select>
+        </details>
+
+        <button class="confirm-btn" onclick="confirmPurchase()">PLACE ORDER</button>
+    </div>
+</div>
+
+<!-- Floating Action Button for Cart -->
+<a href="#" class="cart-fab" onclick="openModal()">
+    🛒 Cart: <span id="cart-count">0</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
